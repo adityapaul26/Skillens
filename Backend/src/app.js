@@ -6,10 +6,18 @@ const interviewRouter = require("./routes/interview.routes");
 
 const app = express();
 
+// Trust Render's reverse proxy so secure cookies work properly in production
+app.set("trust proxy", 1);
+
+const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
 // middlewares
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
     credentials: true,
   }),
 );
