@@ -2,20 +2,12 @@ import { useState, useRef } from "react";
 import { useNavigate } from "react-router";
 import { useInterview } from "../hooks/useInterview.js";
 import Navbar from "../../../components/common/Navbar";
-import CinematicLoader from "../../../components/common/CinematicLoader";
+import Loader from "../../../components/common/Loader";
 import {
-  Briefcase,
-  User,
-  UploadCloud,
-  FileText,
-  X,
-  Sparkles,
-  Clock,
-  AlertCircle,
-  ArrowRight,
-  Lightbulb,
-  FolderSearch,
-} from "lucide-react";
+  UploadIcon,
+  CloseIcon,
+  ChevronRightIcon,
+} from "../../../components/common/Icons";
 import "../style/home.scss";
 
 const SAMPLE_JD = `Role: Senior Full Stack Engineer
@@ -63,9 +55,9 @@ const Home = () => {
     setIsDragOver(false);
     const file = e.dataTransfer.files?.[0];
     if (file) {
-      // Validate file extension
       const validTypes = [".pdf", ".docx"];
-      const fileExt = file.name.substring(file.name.lastIndexOf(".")).toLowerCase();
+      const dotIdx = file.name.lastIndexOf(".");
+      const fileExt = dotIdx >= 0 ? file.name.substring(dotIdx).toLowerCase() : "";
       if (validTypes.includes(fileExt)) {
         setSelectedFile(file);
         setValidationError("");
@@ -100,7 +92,7 @@ const Home = () => {
 
     const fileToUpload = selectedFile || resumeInputRef.current?.files?.[0];
     if (!fileToUpload) {
-      setValidationError("Please upload your resume (PDF or DOCX) to analyze your fit.");
+      setValidationError("Please upload your resume (PDF or DOCX) to continue.");
       return;
     }
 
@@ -114,11 +106,15 @@ const Home = () => {
       if (data?._id) {
         navigate(`/interview/${data._id}`);
       } else {
-        setValidationError("Could not generate interview plan. Please verify the resume format and try again.");
+        setValidationError(
+          "Could not generate interview plan. Please verify the resume format and try again.",
+        );
       }
     } catch (err) {
       console.error(err);
-      setValidationError("Failed to generate plan. Please ensure the backend is available and try again.");
+      setValidationError(
+        "Failed to generate plan. Please ensure the backend service is available.",
+      );
     }
   };
 
@@ -126,9 +122,10 @@ const Home = () => {
     return (
       <div className="home-page">
         <Navbar />
-        <CinematicLoader
-          title="Analyzing Profile &amp; Role"
-          subtitle="Skillens AI is evaluating competencies, crafting tailored interview questions, and architecting your prep roadmap."
+        <Loader
+          showBar
+          title="Analyzing role requirements"
+          subtitle="Comparing your resume against the specification and building your preparation plan."
         />
       </div>
     );
@@ -142,63 +139,53 @@ const Home = () => {
       <Navbar />
 
       <main className="home-page__main">
-        {/* Hero Section */}
-        <section className="home-hero">
-          <div className="home-hero__badge">
-            <Sparkles size={14} />
-            <span>AI-Powered Career Intelligence</span>
+        {/* Workspace Header */}
+        <section className="home-header">
+          <div className="home-header__copy">
+            <h1>New interview plan</h1>
+            <p>
+              Compare your resume against a target role to identify skill gaps, review tailored questions, and build a preparation schedule.
+            </p>
           </div>
-
-          <h1>
-            Create Your Custom <span className="highlight">Interview Strategy</span>
-          </h1>
-          <p>
-            Match your background against target roles. Uncover critical skill gaps, practice tailored questions, and follow an actionable prep roadmap.
-          </p>
         </section>
 
-        {/* Validation Error Alert */}
         {validationError && (
-          <div className="alert alert--danger" style={{ maxWidth: 900, margin: "0 auto", width: "100%" }}>
-            <AlertCircle size={18} />
+          <div className="alert alert--danger" role="alert">
             <span>{validationError}</span>
           </div>
         )}
 
-        {/* Main Studio Card */}
+        {/* Two-Column Builder */}
         <section className="studio-card">
           <div className="studio-card__body">
-            {/* Left Panel - Job Description */}
+            {/* Left Panel: Job Description */}
             <div className="studio-card__panel studio-card__panel--left">
               <div className="studio-card__panel-header">
-                <div className="header-title-group">
-                  <div className="header-icon">
-                    <Briefcase size={17} />
-                  </div>
-                  <h2>Target Job Description</h2>
+                <div className="panel-title-group">
+                  <span className="panel-step">01</span>
+                  <h2>Job description</h2>
+                  <span className="panel-tag">Required</span>
                 </div>
-                <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-                  <button
-                    type="button"
-                    className="btn btn--outline btn--sm"
-                    onClick={() => setJobDescription(SAMPLE_JD)}
-                    title="Paste an example job description"
-                  >
-                    Paste Example
-                  </button>
-                  <span className="badge badge--primary">Required</span>
-                </div>
+                <button
+                  type="button"
+                  className="btn btn--outline btn--sm"
+                  onClick={() => setJobDescription(SAMPLE_JD)}
+                >
+                  Load sample
+                </button>
               </div>
 
               <div className="studio-card__textarea-container">
                 <textarea
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
-                  placeholder="Paste the full job description here...&#10;&#10;e.g. 'Senior Frontend Engineer requires proficiency in React, TypeScript, state management, and large-scale system architecture...'"
+                  placeholder="Paste the full role specification, responsibilities, and requirements..."
                   maxLength={5000}
                 />
                 <div className="studio-card__counter-bar">
-                  <span>{jdCharCount} / 5000 characters</span>
+                  <span className="counter-text">
+                    {jdCharCount.toLocaleString()} / 5,000 characters
+                  </span>
                   <div className="counter-progress">
                     <div
                       className="counter-fill"
@@ -209,19 +196,16 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Panel - Profile & Resume */}
+            {/* Right Panel: Candidate Profile */}
             <div className="studio-card__panel studio-card__panel--right">
               <div className="studio-card__panel-header">
-                <div className="header-title-group">
-                  <div className="header-icon">
-                    <User size={17} />
-                  </div>
-                  <h2>Your Candidate Profile</h2>
+                <div className="panel-title-group">
+                  <span className="panel-step">02</span>
+                  <h2>Candidate profile</h2>
                 </div>
-                <span className="badge badge--success">Best Results</span>
+                <span className="panel-tag">PDF / DOCX</span>
               </div>
 
-              {/* Resume Uploader / Preview */}
               {!selectedFile ? (
                 <label
                   className={`studio-card__dropzone ${isDragOver ? "studio-card__dropzone--dragover" : ""}`}
@@ -231,10 +215,10 @@ const Home = () => {
                   onDrop={handleDrop}
                 >
                   <div className="dropzone-icon">
-                    <UploadCloud size={24} />
+                    <UploadIcon size={18} />
                   </div>
-                  <p className="dropzone-title">Click to upload or drag &amp; drop</p>
-                  <p className="dropzone-subtitle">PDF or DOCX document (Max 5MB)</p>
+                  <p className="dropzone-title">Drop resume here or browse</p>
+                  <p className="dropzone-subtitle">Supports PDF or DOCX up to 5 MB</p>
                   <input
                     ref={resumeInputRef}
                     hidden
@@ -248,15 +232,15 @@ const Home = () => {
               ) : (
                 <div className="studio-card__file-preview">
                   <div className="file-info">
-                    <div className="file-icon">
-                      <FileText size={20} />
-                    </div>
+                    <span className="file-ext">
+                      {selectedFile.name.split(".").pop()?.toUpperCase() || "FILE"}
+                    </span>
                     <div className="file-details">
                       <span className="file-name" title={selectedFile.name}>
                         {selectedFile.name}
                       </span>
                       <span className="file-meta">
-                        {formatFileSize(selectedFile.size)} &bull; Ready for analysis
+                        {formatFileSize(selectedFile.size)}
                       </span>
                     </div>
                   </div>
@@ -264,43 +248,32 @@ const Home = () => {
                     type="button"
                     className="remove-file-btn"
                     onClick={handleRemoveFile}
-                    title="Remove file"
+                    aria-label="Remove uploaded file"
                   >
-                    <X size={18} />
+                    <CloseIcon size={15} />
                   </button>
                 </div>
               )}
 
-              {/* Quick Self-Description */}
               <div className="studio-card__self-description">
                 <label htmlFor="selfDescription">
-                  Additional Notes or Self-Description (Optional)
+                  Additional context <span className="optional-label">(optional)</span>
                 </label>
                 <textarea
                   id="selfDescription"
                   name="selfDescription"
                   value={selfDescription}
                   onChange={(e) => setSelfDescription(e.target.value)}
-                  placeholder="Mention years of experience, specific frameworks, achievements, or goals you want emphasized..."
+                  placeholder="Add notes on recent projects, target level, or areas you want emphasized..."
                 />
-              </div>
-
-              {/* Tip Box */}
-              <div className="studio-card__tip-box">
-                <Lightbulb size={17} />
-                <p>
-                  Uploading a complete resume yields the most accurate match score, custom interview scenarios, and targeted roadmap.
-                </p>
               </div>
             </div>
           </div>
 
-          {/* Studio Footer Bar */}
           <div className="studio-card__footer">
-            <div className="footer-left">
-              <Clock size={16} />
-              <span>AI Analysis takes approximately 20–30 seconds</span>
-            </div>
+            <span className="footer-note">
+              Analysis typically completes in 20–30 seconds.
+            </span>
 
             <button
               type="button"
@@ -308,19 +281,18 @@ const Home = () => {
               className="btn btn--primary btn--lg"
               disabled={loading}
             >
-              <Sparkles size={18} />
-              <span>Generate My Interview Strategy</span>
+              Generate interview plan
             </button>
           </div>
         </section>
 
-        {/* Recent Plans Section */}
+        {/* Saved Plans */}
         <section className="recent-plans">
           <div className="recent-plans__header">
-            <h2>Saved Interview Plans</h2>
+            <h2>Saved plans</h2>
             {reports && reports.length > 0 && (
-              <span className="badge badge--neutral">
-                {reports.length} {reports.length === 1 ? "Plan" : "Plans"}
+              <span className="plans-count">
+                {reports.length} {reports.length === 1 ? "plan" : "plans"}
               </span>
             )}
           </div>
@@ -329,15 +301,12 @@ const Home = () => {
             <div className="recent-plans__grid">
               {reports.map((report) => {
                 const score = report.matchScore ?? 0;
-                const scoreBadgeClass =
-                  score >= 80
-                    ? "badge--success"
-                    : score >= 60
-                      ? "badge--warning"
-                      : "badge--danger";
+                const scoreTier =
+                  score >= 80 ? "high" : score >= 60 ? "mid" : "low";
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={report._id}
                     className="recent-plans__card"
                     onClick={() => navigate(`/interview/${report._id}`)}
@@ -345,7 +314,7 @@ const Home = () => {
                     <div className="card-top">
                       <h3>{report.title || "Untitled Position"}</h3>
                       <span className="card-date">
-                        Created on {new Date(report.createdAt).toLocaleDateString(undefined, {
+                        {new Date(report.createdAt).toLocaleDateString(undefined, {
                           year: "numeric",
                           month: "short",
                           day: "numeric",
@@ -354,41 +323,34 @@ const Home = () => {
                     </div>
 
                     <div className="card-bottom">
-                      <span className={`badge ${scoreBadgeClass}`}>
-                        {score}% Match
+                      <span className={`score-pill score-pill--${scoreTier}`}>
+                        <span className="score-dot" aria-hidden="true" />
+                        {score}% match
                       </span>
                       <span className="view-cta">
-                        <span>View Strategy</span>
-                        <ArrowRight size={15} />
+                        <span>Open</span>
+                        <ChevronRightIcon size={13} />
                       </span>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
           ) : (
             <div className="recent-plans__empty">
-              <div className="empty-icon">
-                <FolderSearch size={26} />
-              </div>
-              <h3>No interview plans yet</h3>
-              <p>
-                Paste a target job description and upload your resume above to generate your first tailored interview plan and preparation roadmap.
+              <p className="empty-title">No interview plans yet</p>
+              <p className="empty-copy">
+                Add a job description and upload your resume above to generate your first preparation plan.
               </p>
             </div>
           )}
         </section>
       </main>
 
-      {/* Page Footer */}
       <footer className="home-footer">
         <div className="home-footer__inner">
-          <p>&copy; {new Date().getFullYear()} Skillens. AI-Powered Interview Intelligence.</p>
-          <div className="footer-links">
-            <a href="#privacy" onClick={(e) => e.preventDefault()}>Privacy Policy</a>
-            <a href="#terms" onClick={(e) => e.preventDefault()}>Terms of Service</a>
-            <a href="#help" onClick={(e) => e.preventDefault()}>Help Center</a>
-          </div>
+          <span>Skillens</span>
+          <span className="footer-sep">Interview Strategy Workspace</span>
         </div>
       </footer>
     </div>

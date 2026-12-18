@@ -1,40 +1,41 @@
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../../features/auth/hooks/useAuth";
-import { Sparkles, LogOut, FileText } from "lucide-react";
+import { BrandMark } from "./Icons";
 import "../../styles/navbar.scss";
 
 const Navbar = () => {
   const { user, handelLogout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const onLogout = async () => {
     await handelLogout();
     navigate("/login");
   };
 
-  const displayName = user?.username || user?.email?.split("@")[0] || "User";
+  const displayName = user?.username || user?.email?.split("@")[0] || "Account";
   const initial = displayName.charAt(0).toUpperCase();
 
   return (
     <header className="skillens-navbar">
       <div className="skillens-navbar__inner">
-        {/* Brand */}
-        <Link to="/" className="skillens-navbar__brand">
-          <div className="brand-icon-wrapper">
-            <Sparkles size={20} />
-          </div>
-          <span className="brand-title">
-            Skillens <span className="brand-badge">AI</span>
-          </span>
-        </Link>
-
-        {/* Right Section */}
-        <div className="skillens-navbar__user-menu">
-          <Link to="/" className="skillens-navbar__link">
-            <FileText size={16} />
-            <span>Dashboard</span>
+        <div className="skillens-navbar__left">
+          <Link to="/" className="skillens-navbar__brand">
+            <BrandMark size={19} />
+            <span>Skillens</span>
           </Link>
 
+          <span className="skillens-navbar__divider" aria-hidden="true" />
+
+          <Link
+            to="/"
+            className={`skillens-navbar__link ${pathname === "/" ? "skillens-navbar__link--active" : ""}`}
+          >
+            Workspace
+          </Link>
+        </div>
+
+        <div className="skillens-navbar__user-menu">
           {user && (
             <div className="skillens-navbar__profile" title={user.email || displayName}>
               <div className="profile-avatar">{initial}</div>
@@ -43,12 +44,11 @@ const Navbar = () => {
           )}
 
           <button
+            type="button"
             onClick={onLogout}
             className="skillens-navbar__logout-btn"
-            title="Log out of your account"
           >
-            <LogOut size={15} />
-            <span className="logout-label">Logout</span>
+            Sign out
           </button>
         </div>
       </div>

@@ -1,148 +1,70 @@
-@use "sass:color";
 @use "./variables" as *;
 
-.cinematic-loader {
+.minimal-loader {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
+  min-height: 60vh;
   width: 100%;
   padding: 2rem;
   text-align: center;
 
-  &__card {
-    background: $bg-card;
-    border: 1px solid $border-medium;
-    border-radius: $radius-xl;
-    padding: 3rem 2.5rem;
-    max-width: 480px;
+  &--fullscreen {
+    min-height: 100vh;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 360px;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
-    box-shadow: $shadow-lg, 0 0 50px rgba(99, 102, 241, 0.15);
-    position: relative;
-    overflow: hidden;
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: $accent-gradient;
-      animation: shimmer 2s infinite linear;
-      background-size: 200% 100%;
-    }
   }
 
-  &__orb {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  &__ring {
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: $accent-gradient;
-    color: #ffffff;
-    box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
-    animation: floatSoft 3s ease-in-out infinite;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      border: 2px dashed rgba(99, 102, 241, 0.4);
-      animation: spin 8s linear infinite;
-    }
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-top-color: $text-primary;
+    animation: spin 0.75s linear infinite;
   }
 
-  &__content {
+  &__text {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.3rem;
 
     h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-size: 0.95rem;
+      font-weight: 500;
       color: $text-primary;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
 
     p {
-      font-size: 0.9rem;
-      color: $text-secondary;
+      font-size: 0.825rem;
+      color: $text-muted;
       line-height: 1.5;
     }
   }
 
-  &__stages {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    width: 100%;
-    background-color: $bg-card-subtle;
-    border: 1px solid $border-subtle;
-    border-radius: $radius-lg;
-    padding: 1rem 1.25rem;
-  }
-
-  &__stage-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.85rem;
-    text-align: left;
-    color: $text-muted;
-    transition: all 0.3s ease;
-
-    &--active {
-      color: color.adjust($accent-primary, $lightness: 20%);
-      font-weight: 500;
-      transform: translateX(4px);
-    }
-
-    &--done {
-      color: $color-success;
-    }
-  }
-
-  &__progress-track {
-    width: 100%;
-    height: 6px;
+  &__bar {
+    width: 160px;
+    height: 2px;
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: $radius-full;
     overflow: hidden;
-    position: relative;
-  }
+    margin-top: 0.25rem;
 
-  &__progress-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 40%;
-    background: $accent-gradient;
-    border-radius: $radius-full;
-    animation: progressSlide 2s infinite ease-in-out;
-  }
-}
-
-@keyframes progressSlide {
-  0% {
-    left: -40%;
-    width: 30%;
-  }
-  50% {
-    width: 50%;
-  }
-  100% {
-    left: 100%;
-    width: 30%;
+    &-fill {
+      width: 40%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.65);
+      border-radius: $radius-full;
+      animation: indeterminateLine 1.4s ease-in-out infinite;
+    }
   }
 }

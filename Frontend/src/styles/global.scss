@@ -17,26 +17,26 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
-  font-size: 15px;
+  font-size: 14px;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-// Custom Scrollbars
+// Scrollbars
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: $bg-canvas;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: $bg-card-hover;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: $radius-full;
-  border: 2px solid $bg-canvas;
 
   &:hover {
-    background: color.adjust($bg-card-hover, $lightness: 10%);
+    background: rgba(255, 255, 255, 0.24);
   }
 }
 
@@ -44,17 +44,17 @@ html, body {
 h1, h2, h3, h4, h5, h6 {
   color: $text-primary;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
 a {
-  color: $accent-primary;
+  color: $text-primary;
   text-decoration: none;
   transition: color 0.15s ease;
 
   &:hover {
-    color: color.adjust($accent-primary, $lightness: 10%);
+    color: $text-secondary;
   }
 }
 
@@ -69,36 +69,31 @@ button, input, textarea, select {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.55rem 1rem;
   border-radius: $radius-md;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
   user-select: none;
   text-decoration: none;
   white-space: nowrap;
 
   &:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
   }
 
-  &:active {
-    transform: translateY(1px);
-  }
-
   &--primary {
-    background: $accent-gradient;
-    color: #ffffff;
-    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+    background-color: $accent-primary;
+    color: $text-inverse;
+    font-weight: 600;
 
     &:hover {
-      background: $accent-gradient-hover;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.5);
-      transform: translateY(-1px);
+      background-color: $accent-primary-hover;
+      color: $text-inverse;
     }
   }
 
@@ -110,19 +105,18 @@ button, input, textarea, select {
     &:hover {
       background-color: $bg-card-hover;
       border-color: $border-medium;
-      color: #ffffff;
     }
   }
 
   &--outline {
     background: transparent;
-    border-color: $border-medium;
+    border-color: $border-subtle;
     color: $text-secondary;
 
     &:hover {
       background-color: rgba(255, 255, 255, 0.04);
       color: $text-primary;
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: $border-medium;
     }
   }
 
@@ -130,7 +124,7 @@ button, input, textarea, select {
     background: transparent;
     border-color: transparent;
     color: $text-secondary;
-    padding: 0.5rem 0.75rem;
+    padding: 0.45rem 0.7rem;
 
     &:hover {
       background-color: rgba(255, 255, 255, 0.05);
@@ -141,25 +135,37 @@ button, input, textarea, select {
   &--danger {
     background-color: $color-danger-bg;
     border-color: $color-danger-border;
-    color: $color-danger;
+    color: $severity-high;
 
     &:hover {
-      background-color: rgba(244, 63, 94, 0.2);
+      background-color: rgba(239, 68, 68, 0.18);
     }
   }
 
   &--sm {
-    padding: 0.4rem 0.75rem;
+    padding: 0.35rem 0.7rem;
     font-size: 0.8rem;
     border-radius: $radius-sm;
   }
 
   &--lg {
-    padding: 0.85rem 1.75rem;
-    font-size: 1rem;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    border-radius: $radius-lg;
+    border-radius: $radius-md;
   }
+}
+
+// Minimal Inline Spinner (replaces icon spinners)
+.ui-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 // Badges
@@ -167,40 +173,39 @@ button, input, textarea, select {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: $radius-full;
+  padding: 0.18rem 0.55rem;
+  border-radius: $radius-sm;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   border: 1px solid transparent;
 
   &--primary {
-    background-color: $accent-subtle;
-    color: color.adjust($accent-primary, $lightness: 15%);
-    border-color: rgba($accent-primary, 0.25);
+    background-color: $accent-cobalt-soft;
+    color: #93c5fd;
+    border-color: $accent-cobalt-border;
   }
 
   &--success {
     background-color: $color-success-bg;
-    color: $color-success;
+    color: $severity-low;
     border-color: $color-success-border;
   }
 
   &--warning {
     background-color: $color-warning-bg;
-    color: $color-warning;
+    color: $severity-medium;
     border-color: $color-warning-border;
   }
 
   &--danger {
     background-color: $color-danger-bg;
-    color: $color-danger;
+    color: $severity-high;
     border-color: $color-danger-border;
   }
 
   &--neutral {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 255, 255, 0.04);
     color: $text-secondary;
     border-color: $border-subtle;
   }
@@ -209,52 +214,54 @@ button, input, textarea, select {
 // Alert Banners
 .alert {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.85rem 1.1rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
   border-radius: $radius-md;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  animation: slideDown 0.25s ease-out;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  animation: slideDown 0.2s ease-out;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
 
   &--danger {
-    background-color: rgba(244, 63, 94, 0.1);
-    border: 1px solid rgba(244, 63, 94, 0.3);
-    color: #fecdd3;
+    background-color: $color-danger-bg;
+    border: 1px solid $color-danger-border;
+    color: #fecaca;
 
-    svg {
-      color: $color-danger;
-      flex-shrink: 0;
-      margin-top: 2px;
+    &::before {
+      background-color: $color-danger;
     }
   }
 
   &--success {
-    background-color: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    background-color: $color-success-bg;
+    border: 1px solid $color-success-border;
     color: #a7f3d0;
 
-    svg {
-      color: $color-success;
-      flex-shrink: 0;
-      margin-top: 2px;
+    &::before {
+      background-color: $color-success;
     }
   }
 
   &--info {
-    background-color: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    color: #bae6fd;
+    background-color: $color-info-bg;
+    border: 1px solid $color-info-border;
+    color: #bfdbfe;
 
-    svg {
-      color: $color-info;
-      flex-shrink: 0;
-      margin-top: 2px;
+    &::before {
+      background-color: $color-info;
     }
   }
 }
 
-// Input Fields
+// Input Fields (clean typographic fields, no decorative icons)
 .form-group {
   display: flex;
   flex-direction: column;
@@ -271,18 +278,9 @@ button, input, textarea, select {
     display: flex;
     align-items: center;
 
-    .input-icon {
-      position: absolute;
-      left: 1rem;
-      color: $text-muted;
-      display: flex;
-      align-items: center;
-      pointer-events: none;
-    }
-
     .input-action-btn {
       position: absolute;
-      right: 0.75rem;
+      right: 0.65rem;
       background: none;
       border: none;
       color: $text-muted;
@@ -291,6 +289,7 @@ button, input, textarea, select {
       align-items: center;
       padding: 0.25rem;
       border-radius: $radius-xs;
+      transition: color 0.15s ease;
 
       &:hover {
         color: $text-primary;
@@ -303,17 +302,13 @@ button, input, textarea, select {
       border: 1px solid $border-subtle;
       border-radius: $radius-md;
       color: $text-primary;
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.875rem;
       outline: none;
-      transition: all 0.2s ease;
-
-      &.has-icon {
-        padding-left: 2.75rem;
-      }
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 
       &.has-action {
-        padding-right: 2.75rem;
+        padding-right: 2.5rem;
       }
 
       &::placeholder {
@@ -326,8 +321,8 @@ button, input, textarea, select {
 
       &:focus {
         background-color: $bg-input-focus;
-        border-color: $accent-primary;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+        border-color: $border-strong;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
       }
     }
   }

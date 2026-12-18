@@ -2,46 +2,24 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { useInterview } from "../hooks/useInterview.js";
 import Navbar from "../../../components/common/Navbar";
-import CinematicLoader from "../../../components/common/CinematicLoader";
+import Loader from "../../../components/common/Loader";
 import {
-  Code2,
-  MessageSquare,
-  Map,
-  FileDown,
-  ChevronDown,
-  ChevronRight,
-  Copy,
-  Check,
-  Search,
-  CheckCircle2,
-  Circle,
-  AlertTriangle,
-  TrendingUp,
-  Calendar,
-  Loader2,
-  Layers,
-} from "lucide-react";
+  DownloadIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  CopyIcon,
+  CheckIcon,
+  SearchIcon,
+} from "../../../components/common/Icons";
 import "../style/interview.scss";
 
 const NAV_ITEMS = [
-  {
-    id: "technical",
-    label: "Technical Questions",
-    icon: Code2,
-  },
-  {
-    id: "behavioral",
-    label: "Behavioral Questions",
-    icon: MessageSquare,
-  },
-  {
-    id: "roadmap",
-    label: "Road Map",
-    icon: Map,
-  },
+  { id: "technical", label: "Technical" },
+  { id: "behavioral", label: "Behavioral" },
+  { id: "roadmap", label: "Prep Roadmap" },
 ];
 
-// ── Question Card Component ──────────────────────────────────────────────────
+// ── Question Card ─────────────────────────────────────────────────────────────
 const QuestionCard = ({ item, index, isForceOpen }) => {
   const [userToggled, setUserToggled] = useState(null);
   const [copied, setCopied] = useState(false);
@@ -50,30 +28,35 @@ const QuestionCard = ({ item, index, isForceOpen }) => {
 
   const handleCopy = (e) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(`Question: ${item.question}\n\nModel Answer:\n${item.answer}`);
+    navigator.clipboard.writeText(
+      `Question: ${item.question}\n\nModel Answer:\n${item.answer}`,
+    );
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <div className={`q-card ${open ? "q-card--expanded" : ""}`}>
-      <div className="q-card__header" onClick={() => setUserToggled(!open)}>
+      <button
+        type="button"
+        className="q-card__header"
+        onClick={() => setUserToggled(!open)}
+        aria-expanded={open}
+      >
         <div className="q-card__title-group">
-          <span className="q-badge">Q{index + 1}</span>
-          <p className="q-text">{item.question}</p>
+          <span className="q-badge">Q{String(index + 1).padStart(2, "0")}</span>
+          <span className="q-text">{item.question}</span>
         </div>
         <span className={`q-card__chevron ${open ? "q-card__chevron--open" : ""}`}>
-          <ChevronDown size={18} />
+          <ChevronDownIcon size={15} />
         </span>
-      </div>
+      </button>
 
       {open && (
         <div className="q-card__body">
           {item.intention && (
             <div className="q-card__section">
-              <span className="tag-label tag-label--intention">
-                Evaluation Objective
-              </span>
+              <span className="section-label">Evaluation Objective</span>
               <div className="section-content-box">{item.intention}</div>
             </div>
           )}
@@ -81,17 +64,14 @@ const QuestionCard = ({ item, index, isForceOpen }) => {
           {item.answer && (
             <div className="q-card__section">
               <div className="section-header-line">
-                <span className="tag-label tag-label--answer">
-                  Model Answer
-                </span>
+                <span className="section-label">Model Answer</span>
                 <button
                   type="button"
                   className={`copy-btn ${copied ? "copy-btn--copied" : ""}`}
                   onClick={handleCopy}
-                  title="Copy question and answer"
                 >
-                  {copied ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copied ? "Copied!" : "Copy Answer"}</span>
+                  {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+                  <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
               <div className="section-content-box">{item.answer}</div>
@@ -103,65 +83,64 @@ const QuestionCard = ({ item, index, isForceOpen }) => {
   );
 };
 
-// ── Radial Match Score Gauge ─────────────────────────────────────────────────
+// ── Radial Match Score Gauge ──────────────────────────────────────────────────
 const RadialScoreGauge = ({ score }) => {
-  const radius = 48;
+  const radius = 46;
   const circumference = 2 * Math.PI * radius;
   const safeScore = Math.max(0, Math.min(100, score || 0));
   const strokeDashoffset = circumference - (safeScore / 100) * circumference;
 
-  let strokeColor = "#10b981"; // high
-  let badgeClass = "badge--success";
-  let label = "Strong Match";
-  let note = "Your profile demonstrates strong alignment with core role specifications.";
+  let strokeColor = "#10b981";
+  let tier = "high";
+  let label = "Strong alignment";
+  let note = "Profile aligns well with core role requirements.";
 
   if (safeScore < 60) {
-    strokeColor = "#f43f5e"; // low
-    badgeClass = "badge--danger";
-    label = "Needs Preparation";
-    note = "Critical skill gaps identified. Focus heavily on the targeted prep roadmap.";
+    strokeColor = "#ef4444";
+    tier = "low";
+    label = "Needs preparation";
+    note = "Key skill gaps detected. Prioritize the roadmap below.";
   } else if (safeScore < 80) {
-    strokeColor = "#f59e0b"; // mid
-    badgeClass = "badge--warning";
-    label = "Moderate Alignment";
-    note = "Solid foundational skills. Refine key technical areas outlined below.";
+    strokeColor = "#f59e0b";
+    tier = "mid";
+    label = "Moderate alignment";
+    note = "Solid baseline. Focus on the targeted technical areas.";
   }
 
   return (
     <div className="match-gauge">
       <div className="match-gauge__circle-wrapper">
-        <svg width="120" height="120" viewBox="0 0 120 120">
+        <svg width="112" height="112" viewBox="0 0 112 112">
           <circle
-            cx="60"
-            cy="60"
+            cx="56"
+            cy="56"
             r={radius}
             stroke="rgba(255, 255, 255, 0.08)"
-            strokeWidth="8"
+            strokeWidth="6"
             fill="none"
           />
           <circle
-            cx="60"
-            cy="60"
+            cx="56"
+            cy="56"
             r={radius}
             stroke={strokeColor}
-            strokeWidth="8"
+            strokeWidth="6"
             fill="none"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
             strokeLinecap="round"
-            style={{ transition: "stroke-dashoffset 0.8s ease" }}
+            style={{ transition: "stroke-dashoffset 0.6s ease" }}
           />
         </svg>
         <div className="match-gauge__score-content">
-          <span className="score-number" style={{ color: strokeColor }}>
-            {safeScore}
-          </span>
-          <span className="score-pct">out of 100</span>
+          <span className="score-number">{safeScore}</span>
+          <span className="score-pct">/ 100</span>
         </div>
       </div>
 
       <div className="match-gauge__assessment">
-        <span className={`assessment-badge badge ${badgeClass}`}>
+        <span className={`assessment-status assessment-status--${tier}`}>
+          <span className="status-dot" aria-hidden="true" />
           {label}
         </span>
         <p className="assessment-note">{note}</p>
@@ -170,12 +149,12 @@ const RadialScoreGauge = ({ score }) => {
   );
 };
 
-// ── Roadmap Day Component ────────────────────────────────────────────────────
+// ── Roadmap Day Card ──────────────────────────────────────────────────────────
 const RoadMapDay = ({ day, completedTasks, onToggleTask }) => {
   return (
     <div className="roadmap-card">
       <div className="roadmap-card__header">
-        <span className="day-pill">Day {day.day}</span>
+        <span className="day-pill">DAY {String(day.day).padStart(2, "0")}</span>
         <h3>{day.focus}</h3>
       </div>
       <div className="roadmap-card__tasks">
@@ -184,16 +163,18 @@ const RoadMapDay = ({ day, completedTasks, onToggleTask }) => {
           const isDone = !!completedTasks[taskId];
 
           return (
-            <div
+            <button
+              type="button"
               key={idx}
               className={`task-item ${isDone ? "task-item--completed" : ""}`}
               onClick={() => onToggleTask(taskId)}
+              aria-pressed={isDone}
             >
-              <span className="task-checkbox">
-                {isDone ? <CheckCircle2 size={16} /> : <Circle size={16} />}
+              <span className="task-checkbox" aria-hidden="true">
+                {isDone && <CheckIcon size={11} />}
               </span>
               <span className="task-label">{task}</span>
-            </div>
+            </button>
           );
         })}
       </div>
@@ -201,7 +182,7 @@ const RoadMapDay = ({ day, completedTasks, onToggleTask }) => {
   );
 };
 
-// ── Main Interview Component ──────────────────────────────────────────────────
+// ── Main Interview Workspace ──────────────────────────────────────────────────
 const Interview = () => {
   const [activeNav, setActiveNav] = useState("technical");
   const [searchQuery, setSearchQuery] = useState("");
@@ -256,15 +237,14 @@ const Interview = () => {
     return (
       <div className="interview-page">
         <Navbar />
-        <CinematicLoader
-          title="Retrieving Interview Plan"
-          subtitle="Loading your personalized questions, skill gap analysis, and roadmap."
+        <Loader
+          title="Loading interview plan"
+          subtitle="Retrieving questions, skill gaps, and preparation schedule."
         />
       </div>
     );
   }
 
-  // Filter questions based on search query
   const filterQuestions = (questions = []) => {
     if (!searchQuery.trim()) return questions;
     const q = searchQuery.toLowerCase();
@@ -272,22 +252,20 @@ const Interview = () => {
       (item) =>
         item.question?.toLowerCase().includes(q) ||
         item.intention?.toLowerCase().includes(q) ||
-        item.answer?.toLowerCase().includes(q)
+        item.answer?.toLowerCase().includes(q),
     );
   };
 
   const technicalFiltered = filterQuestions(report.technicalQuestions || []);
   const behavioralFiltered = filterQuestions(report.behavioralQuestions || []);
 
-  // Compute roadmap completion percentage
   const totalTasks = (report.preparationPlan || []).reduce(
     (acc, day) => acc + (day.tasks?.length || 0),
-    0
+    0,
   );
   const finishedTasksCount = Object.values(completedTasks).filter(Boolean).length;
   const progressPct = totalTasks > 0 ? Math.round((finishedTasksCount / totalTasks) * 100) : 0;
 
-  // Categorize skill gaps
   const skillGaps = report.skillGaps || [];
   const highGaps = skillGaps.filter((g) => g.severity === "high");
   const medGaps = skillGaps.filter((g) => g.severity === "medium");
@@ -299,28 +277,25 @@ const Interview = () => {
         day: "numeric",
         year: "numeric",
       })
-    : "Recently";
+    : "Recent";
 
   return (
     <div className="interview-page">
       <Navbar />
 
-      {/* Sub-Header with Breadcrumbs and Resume Action */}
+      {/* Sub-header */}
       <div className="interview-page__sub-header">
         <div className="sub-header-inner">
           <div className="breadcrumb-group">
             <div className="breadcrumbs">
-              <Link to="/">Dashboard</Link>
-              <ChevronRight size={14} className="separator" />
-              <span className="current">{report.title || "Interview Strategy"}</span>
+              <Link to="/">Workspace</Link>
+              <ChevronRightIcon size={12} />
+              <span className="current">{report.title || "Interview Plan"}</span>
             </div>
-            <h1 className="role-title">
-              {report.title || "Custom Interview Strategy"}
-              <span className="date-badge">
-                <Calendar size={13} style={{ marginRight: 4, display: "inline" }} />
-                {formattedDate}
-              </span>
-            </h1>
+            <div className="title-row">
+              <h1 className="role-title">{report.title || "Interview Strategy"}</h1>
+              <span className="date-badge">{formattedDate}</span>
+            </div>
           </div>
 
           <button
@@ -331,34 +306,34 @@ const Interview = () => {
           >
             {isDownloadingResume ? (
               <>
-                <Loader2 size={16} className="spin-icon" style={{ animation: "spin 1s linear infinite" }} />
+                <span className="ui-spinner" aria-hidden="true" />
                 <span>Generating PDF...</span>
               </>
             ) : (
               <>
-                <FileDown size={16} />
-                <span>Download Tailored Resume</span>
+                <DownloadIcon size={15} />
+                <span>Export resume PDF</span>
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* Main Workspace Layout */}
+      {/* Main 3-Column Workspace */}
       <div className="interview-page__workspace">
-        {/* Mobile Navigation Tabs */}
+        {/* Mobile Tabs */}
         <div className="mobile-nav-tabs">
           {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
             const count =
               item.id === "technical"
-                ? report.technicalQuestions?.length
+                ? report.technicalQuestions?.length || 0
                 : item.id === "behavioral"
-                  ? report.behavioralQuestions?.length
+                  ? report.behavioralQuestions?.length || 0
                   : `${report.preparationPlan?.length || 0}d`;
 
             return (
               <button
+                type="button"
                 key={item.id}
                 className={`tab-btn ${activeNav === item.id ? "tab-btn--active" : ""}`}
                 onClick={() => {
@@ -366,31 +341,28 @@ const Interview = () => {
                   setSearchQuery("");
                 }}
               >
-                <Icon size={16} />
                 <span>{item.label}</span>
-                <span className="badge badge--neutral" style={{ fontSize: "0.7rem", padding: "0.1rem 0.4rem" }}>
-                  {count}
-                </span>
+                <span className="tab-count">{count}</span>
               </button>
             );
           })}
         </div>
 
-        {/* ── Desktop Left Nav ── */}
+        {/* Desktop Left Rail */}
         <aside className="interview-nav">
           <span className="interview-nav__section-title">Sections</span>
           <div className="interview-nav__items">
             {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
               const count =
                 item.id === "technical"
-                  ? report.technicalQuestions?.length
+                  ? report.technicalQuestions?.length || 0
                   : item.id === "behavioral"
-                    ? report.behavioralQuestions?.length
-                    : `${report.preparationPlan?.length || 0} days`;
+                    ? report.behavioralQuestions?.length || 0
+                    : `${report.preparationPlan?.length || 0}d`;
 
               return (
                 <button
+                  type="button"
                   key={item.id}
                   className={`interview-nav__item ${activeNav === item.id ? "interview-nav__item--active" : ""}`}
                   onClick={() => {
@@ -398,10 +370,7 @@ const Interview = () => {
                     setSearchQuery("");
                   }}
                 >
-                  <div className="item-left">
-                    <Icon size={17} />
-                    <span>{item.label}</span>
-                  </div>
+                  <span>{item.label}</span>
                   <span className="item-count">{count}</span>
                 </button>
               );
@@ -409,9 +378,10 @@ const Interview = () => {
           </div>
 
           <div className="interview-nav__resume-box">
-            <span className="resume-box-text">
-              Skillens generated a customized resume tailored specifically to match this target position.
-            </span>
+            <span className="resume-box-title">Tailored resume</span>
+            <p className="resume-box-text">
+              Generate a PDF resume aligned to this role specification.
+            </p>
             <button
               type="button"
               onClick={handleDownloadResume}
@@ -419,19 +389,20 @@ const Interview = () => {
               disabled={isDownloadingResume}
               style={{ width: "100%" }}
             >
-              <FileDown size={14} />
-              <span>Export PDF Resume</span>
+              <DownloadIcon size={13} />
+              <span>Export PDF</span>
             </button>
           </div>
         </aside>
 
-        {/* ── Center Content ── */}
+        {/* Center Content */}
         <main className="interview-content">
-          {/* Controls Bar for Questions */}
           {activeNav !== "roadmap" && (
             <div className="interview-content__controls">
               <div className="search-box">
-                <Search size={15} className="search-icon" />
+                <span className="search-icon" aria-hidden="true">
+                  <SearchIcon size={14} />
+                </span>
                 <input
                   type="text"
                   placeholder="Filter questions or keywords..."
@@ -446,20 +417,19 @@ const Interview = () => {
                   className="btn btn--outline btn--sm"
                   onClick={() => setIsForceOpen(true)}
                 >
-                  Expand All
+                  Expand all
                 </button>
                 <button
                   type="button"
                   className="btn btn--outline btn--sm"
                   onClick={() => setIsForceOpen(false)}
                 >
-                  Collapse All
+                  Collapse all
                 </button>
               </div>
             </div>
           )}
 
-          {/* Technical Section */}
           {activeNav === "technical" && (
             <section className="q-list">
               {technicalFiltered.length > 0 ? (
@@ -472,14 +442,13 @@ const Interview = () => {
                   />
                 ))
               ) : (
-                <div className="empty-search" style={{ padding: "2.5rem", textAlign: "center", color: "#94a3b8" }}>
-                  <p>No technical questions match &ldquo;{searchQuery}&rdquo;</p>
+                <div className="empty-search">
+                  No technical questions match &ldquo;{searchQuery}&rdquo;
                 </div>
               )}
             </section>
           )}
 
-          {/* Behavioral Section */}
           {activeNav === "behavioral" && (
             <section className="q-list">
               {behavioralFiltered.length > 0 ? (
@@ -492,22 +461,20 @@ const Interview = () => {
                   />
                 ))
               ) : (
-                <div className="empty-search" style={{ padding: "2.5rem", textAlign: "center", color: "#94a3b8" }}>
-                  <p>No behavioral questions match &ldquo;{searchQuery}&rdquo;</p>
+                <div className="empty-search">
+                  No behavioral questions match &ldquo;{searchQuery}&rdquo;
                 </div>
               )}
             </section>
           )}
 
-          {/* Road Map Section */}
           {activeNav === "roadmap" && (
             <div className="roadmap-container">
-              {/* Progress Tracker Card */}
               <div className="roadmap-container__progress">
                 <div className="progress-header">
-                  <strong>Preparation Progress</strong>
+                  <strong>Preparation progress</strong>
                   <span>
-                    {finishedTasksCount} of {totalTasks} tasks ({progressPct}%)
+                    {finishedTasksCount} / {totalTasks} tasks ({progressPct}%)
                   </span>
                 </div>
                 <div className="progress-track">
@@ -518,7 +485,6 @@ const Interview = () => {
                 </div>
               </div>
 
-              {/* Timeline Cards */}
               <div className="roadmap-container__timeline">
                 {(report.preparationPlan || []).map((day) => (
                   <RoadMapDay
@@ -533,30 +499,27 @@ const Interview = () => {
           )}
         </main>
 
-        {/* ── Right Sidebar ── */}
+        {/* Right Sidebar */}
         <aside className="interview-sidebar">
-          {/* Match Score Card */}
           <div className="interview-sidebar__card">
-            <span className="interview-sidebar__title">Role Match Score</span>
+            <span className="interview-sidebar__title">Role match score</span>
             <RadialScoreGauge score={report.matchScore} />
           </div>
 
-          {/* Skill Gaps Card */}
           <div className="interview-sidebar__card">
-            <span className="interview-sidebar__title">Identified Skill Gaps</span>
+            <span className="interview-sidebar__title">Skill gaps</span>
             <div className="skill-gaps-container">
               {skillGaps.length === 0 ? (
                 <div className="empty-gaps">
-                  <CheckCircle2 size={16} />
-                  <span>No skill gaps detected! Outstanding fit.</span>
+                  No major skill gaps detected.
                 </div>
               ) : (
                 <>
                   {highGaps.length > 0 && (
                     <div className="gap-category">
                       <span className="category-label">
-                        <AlertTriangle size={12} style={{ color: "#f43f5e" }} />
-                        High Priority
+                        <span className="dot dot--high" aria-hidden="true" />
+                        High priority
                       </span>
                       <div className="tags-wrap">
                         {highGaps.map((gap, i) => (
@@ -571,8 +534,8 @@ const Interview = () => {
                   {medGaps.length > 0 && (
                     <div className="gap-category">
                       <span className="category-label">
-                        <TrendingUp size={12} style={{ color: "#f59e0b" }} />
-                        Moderate Priority
+                        <span className="dot dot--medium" aria-hidden="true" />
+                        Moderate priority
                       </span>
                       <div className="tags-wrap">
                         {medGaps.map((gap, i) => (
@@ -587,7 +550,7 @@ const Interview = () => {
                   {lowGaps.length > 0 && (
                     <div className="gap-category">
                       <span className="category-label">
-                        <Layers size={12} style={{ color: "#10b981" }} />
+                        <span className="dot dot--low" aria-hidden="true" />
                         Foundational
                       </span>
                       <div className="tags-wrap">
