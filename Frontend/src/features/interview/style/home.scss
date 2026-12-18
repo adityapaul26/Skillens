@@ -545,6 +545,25 @@
     font-size: 0.78rem;
     color: $text-muted;
 
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $text-secondary;
+      font-weight: 500;
+
+      .footer-logo {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        background-color: #ffffff;
+        padding: 2px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
     .footer-sep {
       font-family: $font-family-mono;
       font-size: 0.72rem;

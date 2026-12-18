@@ -22,9 +22,9 @@ const Navbar = () => {
         <div className="skillens-navbar__left">
           <Link to="/" className="skillens-navbar__brand">
             <span className="brand-mark">
-              <BrandMark size={16} />
+              <BrandMark size={26} />
             </span>
-            <span>Skillens</span>
+            <span className="brand-wordmark">Skillens</span>
           </Link>
 
           <span className="skillens-navbar__divider" aria-hidden="true" />

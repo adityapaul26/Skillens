@@ -4,6 +4,7 @@ import { useInterview } from "../hooks/useInterview.js";
 import Navbar from "../../../components/common/Navbar";
 import Loader from "../../../components/common/Loader";
 import {
+  BrandMark,
   UploadIcon,
   CloseIcon,
   ChevronRightIcon,
@@ -349,7 +350,12 @@ const Home = () => {
 
       <footer className="home-footer">
         <div className="home-footer__inner">
-          <span>Skillens</span>
+          <span className="footer-brand">
+            <span className="footer-logo">
+              <BrandMark size={16} />
+            </span>
+            <span>Skillens</span>
+          </span>
           <span className="footer-sep">Interview Strategy Workspace</span>
         </div>
       </footer>

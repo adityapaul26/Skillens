@@ -18,7 +18,7 @@ const AuthLayout = ({
         <aside className="auth-page__showcase">
           <div className="auth-page__brand">
             <span className="brand-mark">
-              <BrandMark size={17} />
+              <BrandMark size={30} />
             </span>
             <span className="brand-name">Skillens</span>
           </div>
@@ -49,6 +49,13 @@ const AuthLayout = ({
         {/* Right Form Panel */}
         <main className="auth-page__form-wrapper">
           <div className="auth-page__form-content">
+            <div className="auth-page__mobile-brand">
+              <span className="brand-mark">
+                <BrandMark size={26} />
+              </span>
+              <span className="brand-name">Skillens</span>
+            </div>
+
             <div className="auth-page__header">
               <h1>{title}</h1>
               <p>{subtitle}</p>

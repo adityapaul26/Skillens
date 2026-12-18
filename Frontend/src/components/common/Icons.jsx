@@ -1,30 +1,14 @@
 // Minimal architectural SVG primitives (1.5px stroke, geometric, zero external icon bloat)
 
-export const BrandMark = ({ size = 20 }) => (
-  <svg
+export const BrandMark = ({ size = 32, className = "" }) => (
+  <img
+    src="/logo.png"
+    alt="Skillens"
     width={size}
     height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
-  >
-    <rect
-      x="3"
-      y="3"
-      width="18"
-      height="18"
-      rx="4"
-      stroke="currentColor"
-      strokeWidth="1.75"
-    />
-    <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
-    <path
-      d="M15.5 8.5L18 6"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-    />
-  </svg>
+    className={className}
+    style={{ display: "block", objectFit: "contain" }}
+  />
 );
 
 export const ChevronDownIcon = ({ size = 15 }) => (

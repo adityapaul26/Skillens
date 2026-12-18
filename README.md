@@ -104,7 +104,6 @@ Skillens/
 │       └── services/             # Gemini AI integration & PDF generator
 └── Frontend/                     # React 19 Single Page Application
     ├── .env.example              # Frontend environment template
-    ├── vercel.json               # SPA client-side routing rewrite for Vercel
     ├── index.html                # HTML template with Inter & JetBrains Mono fonts
     ├── package.json
     ├── vite.config.js
@@ -205,9 +204,9 @@ Skillens/
 
 ---
 
-## Deployment (Vercel + Render)
+## Deployment (Render)
 
-### Backend on Render
+### Backend on Render (Web Service)
 1. Create a new **Web Service** connected to this repository with **Root Directory** set to `Backend`.
 2. Set **Build Command** to `npm install` and **Start Command** to `npm start`.
 3. Configure environment variables:
@@ -215,14 +214,18 @@ Skillens/
    - `MONGO_URI`
    - `JWT_SECRET`
    - `GOOGLE_GENAI_API_KEY`
-   - `FRONTEND_URL` (your Vercel deployment URL, without a trailing slash)
+   - `FRONTEND_URL` (your Render frontend URL, without a trailing slash)
 4. *Note on PDF Generation*: On Render's native Node runtime, Puppeteer may fail to launch Chrome due to missing Linux shared libraries. Use a Docker runtime if you need reliable server-side PDF exports in production.
 
-### Frontend on Vercel
-1. Import this repository in **Vercel** with **Root Directory** set to `Frontend` and **Framework Preset** set to `Vite`.
-2. Set the environment variable:
+### Frontend on Render (Static Site)
+1. Create a new **Static Site** connected to this repository with **Root Directory** set to `Frontend`.
+2. Set **Build Command** to `npm install && npm run build` and **Publish Directory** to `dist`.
+3. Add the environment variable:
    - `VITE_API_URL` (your Render backend URL, without a trailing slash)
-3. [Frontend/vercel.json](Frontend/vercel.json) automatically rewrites client-side routes to `/index.html`.
+4. Under **Redirects/Rewrites** in the Render dashboard, add a rewrite rule so React Router routes work on refresh:
+   - **Source**: `/*`
+   - **Destination**: `/index.html`
+   - **Action**: `Rewrite`
 
 ---
 
