@@ -150,12 +150,12 @@
     }
 
     &--active {
-      background-color: $bg-card-hover;
-      border-color: $border-subtle;
-      color: $text-primary;
+      background-color: $accent-cobalt-soft;
+      border-color: $accent-cobalt-border;
+      color: #93c5fd;
 
       .item-count {
-        color: $text-secondary;
+        color: #93c5fd;
       }
     }
   }
@@ -228,7 +228,7 @@
         transition: border-color 0.15s ease, background-color 0.15s ease;
 
         &:focus {
-          border-color: $border-strong;
+          border-color: rgba(59, 130, 246, 0.6);
           background-color: $bg-input-focus;
         }
 
@@ -275,7 +275,13 @@
   }
 
   &--expanded {
-    border-color: $border-medium;
+    border-color: $accent-cobalt-border;
+
+    .q-card__title-group .q-badge {
+      color: #93c5fd;
+      background-color: $accent-cobalt-soft;
+      border-color: $accent-cobalt-border;
+    }
   }
 
   &__header {
@@ -332,7 +338,7 @@
 
     &--open {
       transform: rotate(180deg);
-      color: $text-primary;
+      color: $accent-primary-text;
     }
   }
 
@@ -363,7 +369,7 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: $text-muted;
+      color: $accent-primary-text;
     }
 
     .section-content-box {
@@ -446,7 +452,7 @@
 
       .progress-fill {
         height: 100%;
-        background: $text-primary;
+        background: $accent-cobalt;
         border-radius: $radius-full;
         transition: width 0.25s ease;
       }
@@ -478,9 +484,9 @@
       font-family: $font-family-mono;
       font-size: 0.7rem;
       font-weight: 500;
-      color: $text-secondary;
-      background-color: $bg-canvas-elevated;
-      border: 1px solid $border-subtle;
+      color: #93c5fd;
+      background-color: $accent-cobalt-soft;
+      border: 1px solid $accent-cobalt-border;
       padding: 0.18rem 0.5rem;
       border-radius: $radius-xs;
       letter-spacing: 0.04em;
@@ -653,16 +659,34 @@
         border-radius: 50%;
       }
 
-      &--high .status-dot {
-        background-color: $color-success;
+      &--high {
+        color: $severity-low;
+        background-color: $color-success-bg;
+        border-color: $color-success-border;
+
+        .status-dot {
+          background-color: $color-success;
+        }
       }
 
-      &--mid .status-dot {
-        background-color: $color-warning;
+      &--mid {
+        color: $severity-medium;
+        background-color: $color-warning-bg;
+        border-color: $color-warning-border;
+
+        .status-dot {
+          background-color: $color-warning;
+        }
       }
 
-      &--low .status-dot {
-        background-color: $color-danger;
+      &--low {
+        color: $severity-high;
+        background-color: $color-danger-bg;
+        border-color: $color-danger-border;
+
+        .status-dot {
+          background-color: $color-danger;
+        }
       }
     }
 
@@ -781,9 +805,13 @@
     }
 
     &--active {
-      background: $bg-card-hover;
-      border-color: $border-medium;
-      color: $text-primary;
+      background: $accent-cobalt-soft;
+      border-color: $accent-cobalt-border;
+      color: #93c5fd;
+
+      .tab-count {
+        color: #93c5fd;
+      }
     }
   }
 }

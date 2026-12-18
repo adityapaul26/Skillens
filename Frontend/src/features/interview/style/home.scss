@@ -4,6 +4,11 @@
   min-height: 100vh;
   width: 100%;
   background-color: $bg-canvas;
+  background-image: radial-gradient(
+    ellipse 75% 300px at 50% 0%,
+    rgba(37, 99, 235, 0.08) 0%,
+    transparent 100%
+  );
   display: flex;
   flex-direction: column;
 
@@ -87,7 +92,7 @@
       .panel-step {
         font-family: $font-family-mono;
         font-size: 0.72rem;
-        color: $text-muted;
+        color: $accent-primary-text;
       }
 
       h2 {
@@ -99,9 +104,10 @@
       .panel-tag {
         font-size: 0.7rem;
         font-weight: 500;
-        color: $text-muted;
+        color: #93c5fd;
+        background-color: $accent-cobalt-soft;
         padding: 0.1rem 0.45rem;
-        border: 1px solid $border-subtle;
+        border: 1px solid $accent-cobalt-border;
         border-radius: $radius-xs;
       }
     }
@@ -144,7 +150,7 @@
 
       &:focus {
         background-color: $bg-input-focus;
-        border-color: $border-strong;
+        border-color: rgba(59, 130, 246, 0.6);
       }
     }
   }
@@ -167,7 +173,7 @@
 
       .counter-fill {
         height: 100%;
-        background: rgba(255, 255, 255, 0.6);
+        background: $accent-cobalt;
         border-radius: $radius-full;
         transition: width 0.2s ease;
       }
@@ -190,8 +196,14 @@
     transition: border-color 0.15s ease, background-color 0.15s ease;
 
     &:hover, &--dragover {
-      border-color: $border-strong;
-      background-color: $bg-card-subtle;
+      border-color: rgba(59, 130, 246, 0.5);
+      background-color: rgba(37, 99, 235, 0.05);
+
+      .dropzone-icon {
+        border-color: $accent-cobalt-border;
+        background-color: $accent-cobalt-soft;
+        color: $accent-primary-text;
+      }
     }
 
     .dropzone-icon {
@@ -331,7 +343,7 @@
 
       &:focus {
         background-color: $bg-input-focus;
-        border-color: $border-strong;
+        border-color: rgba(59, 130, 246, 0.6);
       }
     }
   }
@@ -402,7 +414,7 @@
       background: $bg-card-subtle;
 
       .view-cta {
-        color: $text-primary;
+        color: $accent-primary-text;
       }
     }
 
@@ -437,10 +449,12 @@
         align-items: center;
         gap: 0.4rem;
         font-family: $font-family-mono;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         font-weight: 500;
         font-variant-numeric: tabular-nums;
-        color: $text-secondary;
+        padding: 0.18rem 0.5rem;
+        border-radius: $radius-xs;
+        border: 1px solid transparent;
 
         .score-dot {
           width: 6px;
@@ -448,16 +462,34 @@
           border-radius: 50%;
         }
 
-        &--high .score-dot {
-          background-color: $color-success;
+        &--high {
+          color: $severity-low;
+          background-color: $color-success-bg;
+          border-color: $color-success-border;
+
+          .score-dot {
+            background-color: $color-success;
+          }
         }
 
-        &--mid .score-dot {
-          background-color: $color-warning;
+        &--mid {
+          color: $severity-medium;
+          background-color: $color-warning-bg;
+          border-color: $color-warning-border;
+
+          .score-dot {
+            background-color: $color-warning;
+          }
         }
 
-        &--low .score-dot {
-          background-color: $color-danger;
+        &--low {
+          color: $severity-high;
+          background-color: $color-danger-bg;
+          border-color: $color-danger-border;
+
+          .score-dot {
+            background-color: $color-danger;
+          }
         }
       }
 

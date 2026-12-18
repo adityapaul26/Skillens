@@ -17,7 +17,9 @@ const AuthLayout = ({
         {/* Left Editorial Panel */}
         <aside className="auth-page__showcase">
           <div className="auth-page__brand">
-            <BrandMark size={20} />
+            <span className="brand-mark">
+              <BrandMark size={17} />
+            </span>
             <span className="brand-name">Skillens</span>
           </div>
 

@@ -23,11 +23,12 @@ $text-muted: #71717a;
 $text-inverse: #09090b;
 
 // Brand & Interactive Accents
-$accent-primary: #fafafa;          // High-contrast crisp white CTA
-$accent-primary-hover: #e4e4e7;
-$accent-cobalt: #3b82f6;           // Restrained data/focus accent
+$accent-primary: #2563eb;          // Crisp Cobalt CTA
+$accent-primary-hover: #1d4ed8;
+$accent-primary-text: #60a5fa;     // Accessible Cobalt for dark surfaces
+$accent-cobalt: #3b82f6;
 $accent-cobalt-soft: rgba(59, 130, 246, 0.12);
-$accent-cobalt-border: rgba(59, 130, 246, 0.3);
+$accent-cobalt-border: rgba(59, 130, 246, 0.28);
 
 // Semantic Status Colors
 $color-success: #10b981;

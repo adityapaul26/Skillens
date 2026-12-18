@@ -21,7 +21,9 @@ const Navbar = () => {
       <div className="skillens-navbar__inner">
         <div className="skillens-navbar__left">
           <Link to="/" className="skillens-navbar__brand">
-            <BrandMark size={19} />
+            <span className="brand-mark">
+              <BrandMark size={16} />
+            </span>
             <span>Skillens</span>
           </Link>
 

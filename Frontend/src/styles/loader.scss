@@ -27,8 +27,8 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.12);
-    border-top-color: $text-primary;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: $accent-primary-text;
     animation: spin 0.75s linear infinite;
   }
 
@@ -62,7 +62,7 @@
     &-fill {
       width: 40%;
       height: 100%;
-      background-color: rgba(255, 255, 255, 0.65);
+      background-color: $accent-primary-text;
       border-radius: $radius-full;
       animation: indeterminateLine 1.4s ease-in-out infinite;
     }
