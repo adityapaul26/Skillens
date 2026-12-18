@@ -104,6 +104,7 @@ Skillens/
 │       └── services/             # Gemini AI integration & PDF generator
 └── Frontend/                     # React 19 Single Page Application
     ├── .env.example              # Frontend environment template
+    ├── vercel.json               # SPA client-side routing rewrite (for Vercel)
     ├── index.html                # HTML template with Inter & JetBrains Mono fonts
     ├── package.json
     ├── vite.config.js
@@ -204,7 +205,7 @@ Skillens/
 
 ---
 
-## Deployment (Render)
+## Deployment (Render & Vercel)
 
 ### Backend on Render (Web Service)
 1. Create a new **Web Service** connected to this repository with **Root Directory** set to `Backend`.
@@ -214,7 +215,7 @@ Skillens/
    - `MONGO_URI`
    - `JWT_SECRET`
    - `GOOGLE_GENAI_API_KEY`
-   - `FRONTEND_URL` (your Render frontend URL, without a trailing slash)
+   - `FRONTEND_URL` (your deployed frontend URL, or comma-separated URLs if hosting on both Render and Vercel, without trailing slashes)
 4. *Note on PDF Generation*: On Render's native Node runtime, Puppeteer may fail to launch Chrome due to missing Linux shared libraries. Use a Docker runtime if you need reliable server-side PDF exports in production.
 
 ### Frontend on Render (Static Site)
@@ -226,6 +227,12 @@ Skillens/
    - **Source**: `/*`
    - **Destination**: `/index.html`
    - **Action**: `Rewrite`
+
+### Frontend on Vercel (Optional / Alternative)
+1. Import this repository in **Vercel** with **Root Directory** set to `Frontend` and **Framework Preset** set to `Vite`.
+2. Set the environment variable:
+   - `VITE_API_URL` (your Render backend URL, without a trailing slash)
+3. [Frontend/vercel.json](Frontend/vercel.json) handles client-side route rewrites automatically.
 
 ---
 
